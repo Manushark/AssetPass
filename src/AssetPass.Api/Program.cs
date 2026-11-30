@@ -18,6 +18,11 @@ using AssetPass.Application.Features.Clients.Queries.GetClients;
 using AssetPass.Application.Features.Company.Commands.UpdateCompanyProfile;
 using AssetPass.Application.Features.Company.Commands.UpdatePublicPortalSettings;
 using AssetPass.Application.Features.Company.Queries.GetCompanyProfile;
+using AssetPass.Application.Features.EquipmentCategories.Commands.CreateEquipmentCategory;
+using AssetPass.Application.Features.EquipmentCategories.Commands.DeleteEquipmentCategory;
+using AssetPass.Application.Features.EquipmentCategories.Commands.UpdateEquipmentCategory;
+using AssetPass.Application.Features.EquipmentCategories.Queries.GetEquipmentCategories;
+using AssetPass.Application.Features.EquipmentCategories.Queries.GetEquipmentCategoryById;
 using AssetPass.Application.Features.Establishments.Commands.CreateEstablishment;
 using AssetPass.Application.Features.Establishments.Commands.DeleteEstablishment;
 using AssetPass.Application.Features.Establishments.Commands.UpdateEstablishment;
@@ -102,6 +107,11 @@ builder.Services.AddScoped<GetEstablishmentByIdQueryHandler>();
 builder.Services.AddScoped<CreateEstablishmentCommandHandler>();
 builder.Services.AddScoped<UpdateEstablishmentCommandHandler>();
 builder.Services.AddScoped<DeleteEstablishmentCommandHandler>();
+builder.Services.AddScoped<GetEquipmentCategoriesQueryHandler>();
+builder.Services.AddScoped<GetEquipmentCategoryByIdQueryHandler>();
+builder.Services.AddScoped<CreateEquipmentCategoryCommandHandler>();
+builder.Services.AddScoped<UpdateEquipmentCategoryCommandHandler>();
+builder.Services.AddScoped<DeleteEquipmentCategoryCommandHandler>();
 
 // CORS
 builder.Services.AddCors(options =>
