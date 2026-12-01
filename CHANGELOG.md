@@ -24,10 +24,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `POST /api/establishments`: Creates a new establishment verifying client ownership within tenant.
   - `PUT /api/establishments/{id}`: Updates establishment address, contact person, and status.
   - `DELETE /api/establishments/{id}`: Soft-deletes establishment preserving equipment history.
+- **Equipment Category Management**:
+  - `GET /api/equipment-categories`: Returns paginated, ordered equipment categories with search and active status filtering.
+  - `GET /api/equipment-categories/{id}`: Returns detailed category info with linked equipment count.
+  - `POST /api/equipment-categories`: Creates a configurable tenant category with duplicate name protection.
+  - `PUT /api/equipment-categories/{id}`: Updates category metadata, display order, and active state.
+  - `DELETE /api/equipment-categories/{id}`: Soft-deletes category preserving historical equipment classification.
 - **Testing**:
   - Unit tests for `UpdateCompanyProfileCommandValidator` data integrity.
   - Unit tests for `CreateClientCommandValidator` and `UpdateClientCommandValidator`.
   - Unit tests for `CreateEstablishmentCommandValidator` and `UpdateEstablishmentCommandValidator`.
+  - Unit tests for `CreateEquipmentCategoryCommandValidator` and `UpdateEquipmentCategoryCommandValidator`.
 
 ## [0.2.0-beta.1] - 2026-11-25
 

@@ -96,7 +96,7 @@ frontend/
 - [x] Clients CRUD + search/filter/pagination
 - [x] Establishments CRUD
 - [ ] Equipment CRUD with categories
-- [ ] Equipment categories (configurable)
+- [x] Equipment categories (configurable)
 - [ ] Equipment states management
 - [ ] Photo upload for equipment
 - [ ] Angular components for all entities

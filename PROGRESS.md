@@ -37,12 +37,13 @@
 - [x] ~~Tenant context validation & cross-tenant access tests (`HttpTenantContext` unit tests & isolation guards)~~
 - [x] ~~Angular auth module (login, register, forgot-password, auth guard, JWT interceptor)~~
 
-### Phase 3 — Business Management 🔄 In Progress (35%)
+### Phase 3 — Business Management 🔄 In Progress (45%)
 - [x] ~~Companies module (profile, settings, public portal visibility)~~
 - [x] ~~Clients CRUD + search/filter/pagination~~
 - [x] ~~Establishments CRUD + client-scoped filtering, pagination, and soft delete~~
 - [ ] Equipment CRUD with categories
-- [ ] Equipment categories & states management
+- [x] ~~Equipment categories CRUD (configurable per tenant, uniqueness guard, display order)~~
+- [ ] Equipment states management
 - [ ] Photo upload for equipment
 
 ### Phase 4 — Digital Passport ⏳ Pending
