@@ -237,5 +237,45 @@ Content-Type: application/json
 DELETE {{AssetPass.Api_HostAddress}}/api/establishments/00000000-0000-0000-0000-000000000000
 Authorization: Bearer {{authToken}}
 
+### 26. List Equipment Categories (Paginated & Filtered)
+GET {{AssetPass.Api_HostAddress}}/api/equipment-categories?page=1&pageSize=20
+Authorization: Bearer {{authToken}}
+
+### 27. Get Equipment Category by ID
+GET {{AssetPass.Api_HostAddress}}/api/equipment-categories/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+### 28. Create Equipment Category (Owner / Admin)
+POST {{AssetPass.Api_HostAddress}}/api/equipment-categories
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Climatización y HVAC",
+  "description": "Aires acondicionados, chillers, manejadoras y extractores",
+  "icon": "ac_unit",
+  "displayOrder": 1,
+  "isDefault": true
+}
+
+### 29. Update Equipment Category (Owner / Admin)
+PUT {{AssetPass.Api_HostAddress}}/api/equipment-categories/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Climatización Industrial",
+  "description": "Sistemas HVAC comerciales e industriales",
+  "icon": "ac_unit",
+  "displayOrder": 1,
+  "isDefault": true,
+  "isActive": true
+}
+
+### 30. Delete Equipment Category (Soft Delete, Owner / Admin)
+DELETE {{AssetPass.Api_HostAddress}}/api/equipment-categories/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+
 
 
