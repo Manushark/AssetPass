@@ -76,6 +76,10 @@ public static class DependencyInjection
         // JWT token service
         services.AddSingleton<IJwtTokenService, JwtTokenService>();
 
+        // Digital Passport QR & PDF services
+        services.AddSingleton<IQrCodeService, QrCodeService>();
+        services.AddSingleton<IPassportPdfService, PassportPdfService>();
+
         return services;
     }
 }
