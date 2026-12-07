@@ -30,11 +30,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `POST /api/equipment-categories`: Creates a configurable tenant category with duplicate name protection.
   - `PUT /api/equipment-categories/{id}`: Updates category metadata, display order, and active state.
   - `DELETE /api/equipment-categories/{id}`: Soft-deletes category preserving historical equipment classification.
+- **Equipment Management & Media**:
+  - `GET /api/equipment`: Paginated equipment list with filtering by client, establishment, category, status, and search term.
+  - `GET /api/equipment/{id}`: Detailed equipment profile including `PublicId`, operational status, and photo path.
+  - `POST /api/equipment`: Creates equipment with cryptographic URL-safe `PublicId` and ownership validation.
+  - `PUT /api/equipment/{id}`: Updates equipment specifications, client/establishment assignment, and category.
+  - `PATCH /api/equipment/{id}/status`: Dedicated endpoint for operational status transitions (`Active`, `InMaintenance`, `OutOfService`, `Retired`).
+  - `POST /api/equipment/{id}/photo` & `GET /api/equipment/{id}/photo`: Image upload (JPG/PNG/WebP, max 5 MB) and streaming via `IFileStorageService`.
+  - `DELETE /api/equipment/{id}`: Soft-deletes equipment (marks `Retired` and deactivates public QR link).
+- **Digital Passport & Public Portal (Phase 4)**:
+  - `QrCodeService` (`QRCoder`) & `PassportPdfService` (`QuestPDF`) for PNG QR codes and printable equipment label PDFs.
+  - `GET /api/equipment/{id}/qr` & `GET /api/equipment/{id}/passport-pdf`: Authenticated QR & PDF label exports.
+  - `POST /api/equipment/{id}/passport/revoke` & `POST /api/equipment/{id}/passport/regenerate`: QR revocation and cryptographic `PublicId` regeneration.
+  - `PublicPortalController` (`GET /api/public/equipment/{publicId}`, `GET /api/public/equipment/{publicId}/photo`): Rate-limited anonymous portal respecting tenant visibility flags and protecting sensitive client/tenant data.
+  - Angular `PublicPassportComponent` (`/p/:publicId`) mobile-first view and passport actions in `EquipmentComponent`.
+- **Operations (Phase 5)**:
+  - `ServiceOrdersController` (`/api/service-orders`): CRUD, idempotency, state workflow with automatic `ServiceRecord` creation and maintenance schedule recalculation on completion, plus file attachments.
+  - `ServiceRecordsController` (`/api/service-records`): Immutable chronological intervention log.
+  - `MaintenanceSchedulesController` (`/api/maintenance-schedules`): Preventive maintenance frequency configuration with upcoming (`<= 7d`) and overdue detection.
+  - `WarrantiesController` (`/api/warranties`): Warranty management with 30-day expiration alerts.
+  - `AuditLogsController` (`/api/audit-logs`): Modification traceability log.
+  - Angular standalone components for Service Orders, Service History, Maintenance Schedules, Warranties, and Audit Logs.
+- **Frontend (Angular 21)**:
+  - Added `BusinessService` and standalone Signal-based components for Company Settings, Clients, Establishments, Equipment Categories, and Equipment inventory with lazy-loaded routes.
 - **Testing**:
   - Unit tests for `UpdateCompanyProfileCommandValidator` data integrity.
   - Unit tests for `CreateClientCommandValidator` and `UpdateClientCommandValidator`.
   - Unit tests for `CreateEstablishmentCommandValidator` and `UpdateEstablishmentCommandValidator`.
   - Unit tests for `CreateEquipmentCategoryCommandValidator` and `UpdateEquipmentCategoryCommandValidator`.
+  - Unit & integration tests for `Equipment` workflow, multi-tenant isolation, and `BusinessService`.
 
 ## [0.2.0-beta.1] - 2026-11-25
 

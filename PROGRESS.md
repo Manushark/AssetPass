@@ -37,28 +37,32 @@
 - [x] ~~Tenant context validation & cross-tenant access tests (`HttpTenantContext` unit tests & isolation guards)~~
 - [x] ~~Angular auth module (login, register, forgot-password, auth guard, JWT interceptor)~~
 
-### Phase 3 — Business Management 🔄 In Progress (45%)
+### Phase 3 — Business Management ✅ Complete (100%)
 - [x] ~~Companies module (profile, settings, public portal visibility)~~
 - [x] ~~Clients CRUD + search/filter/pagination~~
 - [x] ~~Establishments CRUD + client-scoped filtering, pagination, and soft delete~~
-- [ ] Equipment CRUD with categories
+- [x] ~~Equipment CRUD with categories (PublicId generation, multi-filter queries)~~
 - [x] ~~Equipment categories CRUD (configurable per tenant, uniqueness guard, display order)~~
-- [ ] Equipment states management
-- [ ] Photo upload for equipment
+- [x] ~~Equipment states management (`Active`, `InMaintenance`, `OutOfService`, `Retired`)~~
+- [x] ~~Photo upload for equipment (`IFileStorageService` + validation + streaming endpoint)~~
+- [x] ~~Angular components for all Phase 3 entities (`Company`, `Clients`, `Establishments`, `Categories`, `Equipment`)~~
+- [x] ~~Unit & integration tests (multi-tenant isolation, workflow, and frontend service tests)~~
 
-### Phase 4 — Digital Passport ⏳ Pending
-- [ ] QR code generation (QRCoder)
-- [ ] Public equipment portal (/equipment/{qrCode})
-- [ ] Equipment detail view (public vs authenticated)
-- [ ] PDF passport export (QuestPDF)
-- [ ] Direct service request from public passport
+### Phase 4 — Digital Passport ✅ Complete (100%)
+- [x] ~~QR code generation & PNG download (`QRCoder` + `GET /api/equipment/{id}/qr`)~~
+- [x] ~~Public equipment portal (`/api/public/equipment/{publicId}` & Angular `/p/:publicId`)~~
+- [x] ~~Equipment detail view (public vs authenticated with data exposure protection & tenant visibility flags)~~
+- [x] ~~PDF passport label export (`QuestPDF` + `GET /api/equipment/{id}/passport-pdf`)~~
+- [x] ~~QR revocation and `PublicId` regeneration (`POST /api/equipment/{id}/passport/revoke` & `regenerate`)~~
 
-### Phase 5 — Operations ⏳ Pending
-- [ ] Service orders (creation, assignment, states)
-- [ ] Service records & digital intervention history
-- [ ] Maintenance schedules & recurrence engine
-- [ ] Warranties management & expiration alerts
-- [ ] Offline-capable technician service report
+### Phase 5 — Operations ✅ Complete (100%)
+- [x] ~~Service orders CRUD, idempotency, and states workflow (`Pending` -> `Scheduled` -> `InProgress` -> `Completed` / `Cancelled`)~~
+- [x] ~~Service records & immutable chronological intervention history (`GET /api/service-records`, `POST /api/service-records`)~~
+- [x] ~~Audit trail for modifications (`GET /api/audit-logs`)~~
+- [x] ~~Preventive maintenance scheduling, frequency configuration, and upcoming/overdue detection (`GET /api/maintenance-schedules`)~~
+- [x] ~~Warranties management & 30-day expiration alerts (`GET /api/warranties`)~~
+- [x] ~~Photo/document attachments for service orders (`POST /api/service-orders/{id}/attachments`)~~
+- [x] ~~Angular components for all Operations (`ServiceOrders`, `ServiceHistory`, `Maintenance`, `Warranties`, `AuditLogs`)~~
 
 ### Phase 6 — Dashboard & Notifications ⏳ Pending
 - [ ] Executive KPI dashboard

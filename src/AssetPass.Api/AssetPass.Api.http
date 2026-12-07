@@ -276,6 +276,81 @@ Content-Type: application/json
 DELETE {{AssetPass.Api_HostAddress}}/api/equipment-categories/00000000-0000-0000-0000-000000000000
 Authorization: Bearer {{authToken}}
 
+### 31. List Equipment (Paginated & Filtered)
+GET {{AssetPass.Api_HostAddress}}/api/equipment?page=1&pageSize=10
+Authorization: Bearer {{authToken}}
+
+### 32. Get Equipment by ID
+GET {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+### 33. Create Equipment
+POST {{AssetPass.Api_HostAddress}}/api/equipment
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "clientId": "00000000-0000-0000-0000-000000000000",
+  "establishmentId": null,
+  "categoryId": "00000000-0000-0000-0000-000000000000",
+  "name": "Chiller Carrier 30XA",
+  "brand": "Carrier",
+  "model": "30XA-120",
+  "serialNumber": "SN-CAR-2026-01",
+  "description": "Unidad enfriadora principal",
+  "status": 1
+}
+
+### 34. Update Equipment
+PUT {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "clientId": "00000000-0000-0000-0000-000000000000",
+  "establishmentId": null,
+  "categoryId": "00000000-0000-0000-0000-000000000000",
+  "name": "Chiller Carrier 30XA (Actualizado)",
+  "brand": "Carrier",
+  "model": "30XA-120",
+  "serialNumber": "SN-CAR-2026-01",
+  "status": 1
+}
+
+### 35. Change Equipment Status (1=Active, 2=InMaintenance, 3=OutOfService, 4=Retired)
+PATCH {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000/status
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "status": 2
+}
+
+### 36. Retire Equipment (Soft Delete)
+DELETE {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+### 37. Download Equipment QR PNG
+GET {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000/qr
+Authorization: Bearer {{authToken}}
+
+### 38. Download Printable Equipment Passport PDF Label
+GET {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000/passport-pdf
+Authorization: Bearer {{authToken}}
+
+### 39. Revoke Equipment Public Passport Link (Owner / Admin)
+POST {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000/passport/revoke
+Authorization: Bearer {{authToken}}
+
+### 40. Regenerate Equipment Public Passport Link (Owner / Admin)
+POST {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000/passport/regenerate
+Authorization: Bearer {{authToken}}
+
+### 41. Public Equipment Portal Lookup (Anonymous, Rate-Limited)
+GET {{AssetPass.Api_HostAddress}}/api/public/equipment/replace-with-public-id
+
+
+
 
 
 
