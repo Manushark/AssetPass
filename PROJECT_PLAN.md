@@ -91,41 +91,41 @@ frontend/
 - [x] Tenant isolation middleware & cross-tenant access tests
 - [x] Angular auth module (login, register, guards, interceptors)
 
-### PHASE 3 — Business Management
+### PHASE 3 — Business Management ✅
 - [x] Companies module (profile, settings)
 - [x] Clients CRUD + search/filter/pagination
 - [x] Establishments CRUD
-- [ ] Equipment CRUD with categories
+- [x] Equipment CRUD with categories
 - [x] Equipment categories (configurable)
-- [ ] Equipment states management
-- [ ] Photo upload for equipment
-- [ ] Angular components for all entities
-- [ ] Integration tests
+- [x] Equipment states management
+- [x] Photo upload for equipment
+- [x] Angular components for all entities
+- [x] Integration tests
 
-### PHASE 4 — Digital Passport
-- [ ] Public identifier generation (secure, non-sequential)
-- [ ] QR code generation
-- [ ] QR download as PNG
-- [ ] Printable PDF generation with label
-- [ ] QR revocation and regeneration
-- [ ] Public equipment portal (mobile-first)
-- [ ] Public data visibility configuration
-- [ ] Data exposure protection
-- [ ] Rate limiting on public endpoints
-- [ ] Angular public portal page
+### PHASE 4 — Digital Passport ✅
+- [x] Public identifier generation (secure, non-sequential)
+- [x] QR code generation
+- [x] QR download as PNG
+- [x] Printable PDF generation with label
+- [x] QR revocation and regeneration
+- [x] Public equipment portal (mobile-first)
+- [x] Public data visibility configuration
+- [x] Data exposure protection
+- [x] Rate limiting on public endpoints
+- [x] Angular public portal page
 
-### PHASE 5 — Operations
-- [ ] Service orders CRUD
-- [ ] Service order states workflow
-- [ ] Service history (chronological log)
-- [ ] Audit trail for modifications
-- [ ] Preventive maintenance scheduling
-- [ ] Maintenance frequency configuration
-- [ ] Upcoming/overdue maintenance detection
-- [ ] Warranty management
-- [ ] Warranty expiration alerts
-- [ ] Photo/document attachments
-- [ ] Angular components for all operations
+### PHASE 5 — Operations ✅
+- [x] Service orders CRUD
+- [x] Service order states workflow
+- [x] Service history (chronological log)
+- [x] Audit trail for modifications
+- [x] Preventive maintenance scheduling
+- [x] Maintenance frequency configuration
+- [x] Upcoming/overdue maintenance detection
+- [x] Warranty management
+- [x] Warranty expiration alerts
+- [x] Photo/document attachments
+- [x] Angular components for all operations
 
 ### PHASE 6 — Dashboard & Notifications
 - [ ] Dashboard metrics API (tenant-scoped)
