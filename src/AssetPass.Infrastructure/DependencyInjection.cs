@@ -80,6 +80,12 @@ public static class DependencyInjection
         services.AddSingleton<IQrCodeService, QrCodeService>();
         services.AddSingleton<IPassportPdfService, PassportPdfService>();
 
+        // Payment gateway (prepared mock for dev; swap with Stripe/Azul/CardNet in prod)
+        services.AddSingleton<IPaymentGatewayService, MockPaymentGatewayService>();
+
+        // Background alert notification scheduler
+        services.AddHostedService<AlertNotificationBackgroundService>();
+
         return services;
     }
 }
