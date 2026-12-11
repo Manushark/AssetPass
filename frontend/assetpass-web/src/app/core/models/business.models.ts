@@ -277,4 +277,80 @@ export interface AuditLogDto {
   timestamp: string;
 }
 
+export interface RecentActivityItemDto {
+  entityType: string;
+  action: string;
+  userEmail?: string;
+  timestamp: string;
+}
+
+export interface DashboardMetricsDto {
+  totalEquipment: number;
+  activeEquipment: number;
+  inMaintenanceEquipment: number;
+  outOfServiceEquipment: number;
+  retiredEquipment: number;
+  activeMaintenanceSchedules: number;
+  overdueMaintenanceCount: number;
+  dueSoonMaintenanceCount: number;
+  pendingOrders: number;
+  scheduledOrders: number;
+  inProgressOrders: number;
+  completedOrders: number;
+  activeWarrantiesCount: number;
+  expiringSoonWarrantiesCount: number;
+  expiredWarrantiesCount: number;
+  unreadNotificationsCount: number;
+  recentActivity: RecentActivityItemDto[];
+}
+
+export interface NotificationDto {
+  id: string;
+  type: string;
+  title: string;
+  message: string;
+  isRead: boolean;
+  readAt?: string;
+  createdAt: string;
+}
+
+export interface PlanDto {
+  id: string;
+  name: string;
+  description?: string;
+  monthlyPriceDop: number;
+  currency: string;
+  maxUsers: number;
+  maxEquipment: number;
+  maxClients: number;
+  trialDays: number;
+  hasApiAccess: boolean;
+  hasAdvancedReporting: boolean;
+  hasCustomBranding: boolean;
+  hasPrioritySupport: boolean;
+}
+
+export interface CurrentSubscriptionDto {
+  status: string;
+  planId?: string;
+  planName: string;
+  trialEndDate?: string;
+  subscriptionStartDate?: string;
+  subscriptionEndDate?: string;
+  usersCount: number;
+  clientsCount: number;
+  equipmentCount: number;
+  maxUsers?: number;
+  maxClients?: number;
+  maxEquipment?: number;
+}
+
+export interface CheckoutSessionResult {
+  success: boolean;
+  sessionId: string;
+  checkoutUrl: string;
+  errorMessage?: string;
+}
+
+
 

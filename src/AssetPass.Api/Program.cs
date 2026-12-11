@@ -19,6 +19,7 @@ using AssetPass.Application.Features.Clients.Queries.GetClients;
 using AssetPass.Application.Features.Company.Commands.UpdateCompanyProfile;
 using AssetPass.Application.Features.Company.Commands.UpdatePublicPortalSettings;
 using AssetPass.Application.Features.Company.Queries.GetCompanyProfile;
+using AssetPass.Application.Features.Dashboard.Queries.GetDashboardMetrics;
 using AssetPass.Application.Features.EquipmentCategories.Commands.CreateEquipmentCategory;
 using AssetPass.Application.Features.EquipmentCategories.Commands.DeleteEquipmentCategory;
 using AssetPass.Application.Features.EquipmentCategories.Commands.UpdateEquipmentCategory;
@@ -40,6 +41,9 @@ using AssetPass.Application.Features.Establishments.Queries.GetEstablishmentById
 using AssetPass.Application.Features.Establishments.Queries.GetEstablishments;
 using AssetPass.Application.Features.MaintenanceSchedules.Commands.CreateMaintenanceSchedule;
 using AssetPass.Application.Features.MaintenanceSchedules.Queries.GetMaintenanceSchedules;
+using AssetPass.Application.Features.Notifications.Commands.MarkNotificationRead;
+using AssetPass.Application.Features.Notifications.Queries.GetNotifications;
+using AssetPass.Application.Features.Notifications.Services;
 using AssetPass.Application.Features.PublicPortal.Queries.GetPublicEquipmentPassport;
 using AssetPass.Application.Features.ServiceOrders.Commands.ChangeServiceOrderStatus;
 using AssetPass.Application.Features.ServiceOrders.Commands.CreateServiceOrder;
@@ -47,6 +51,8 @@ using AssetPass.Application.Features.ServiceOrders.Commands.UploadAttachment;
 using AssetPass.Application.Features.ServiceOrders.Queries.GetServiceOrders;
 using AssetPass.Application.Features.ServiceRecords.Commands.CreateServiceRecord;
 using AssetPass.Application.Features.ServiceRecords.Queries.GetServiceRecords;
+using AssetPass.Application.Features.Subscriptions;
+using AssetPass.Application.Features.Subscriptions.Services;
 using AssetPass.Application.Features.Users.Commands.ChangeUserRole;
 using AssetPass.Application.Features.Users.Commands.InviteUser;
 using AssetPass.Application.Features.Users.Queries.GetTenantUsers;
@@ -154,6 +160,12 @@ builder.Services.AddScoped<CreateMaintenanceScheduleCommandHandler>();
 builder.Services.AddScoped<GetWarrantiesQueryHandler>();
 builder.Services.AddScoped<CreateWarrantyCommandHandler>();
 builder.Services.AddScoped<GetAuditLogsQueryHandler>();
+builder.Services.AddScoped<GetDashboardMetricsQueryHandler>();
+builder.Services.AddScoped<INotificationDispatcherService, NotificationDispatcherService>();
+builder.Services.AddScoped<GetNotificationsQueryHandler>();
+builder.Services.AddScoped<MarkNotificationReadCommandHandler>();
+builder.Services.AddScoped<ISubscriptionLimitService, SubscriptionLimitService>();
+builder.Services.AddScoped<SubscriptionServiceHandler>();
 
 // CORS
 builder.Services.AddCors(options =>
@@ -261,6 +273,7 @@ try
     if (dbContext != null && dbContext.Database.CanConnect())
     {
         await RoleSeeder.SeedRolesAsync(app.Services);
+        await PlanSeeder.SeedPlansAsync(dbContext);
     }
 }
 catch

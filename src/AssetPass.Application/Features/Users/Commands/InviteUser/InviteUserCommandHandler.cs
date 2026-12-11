@@ -14,17 +14,20 @@ public sealed class InviteUserCommandHandler
     private readonly IIdentityService _identityService;
     private readonly IEmailService _emailService;
     private readonly IValidator<InviteUserCommand> _validator;
+    private readonly ISubscriptionLimitService? _limitService;
 
     public InviteUserCommandHandler(
         IApplicationDbContext db,
         IIdentityService identityService,
         IEmailService emailService,
-        IValidator<InviteUserCommand> validator)
+        IValidator<InviteUserCommand> validator,
+        ISubscriptionLimitService? limitService = null)
     {
         _db = db;
         _identityService = identityService;
         _emailService = emailService;
         _validator = validator;
+        _limitService = limitService;
     }
 
     public async Task<Result<InviteUserResponse>> HandleAsync(
@@ -45,6 +48,13 @@ public sealed class InviteUserCommandHandler
 
         if (callerRole == UserRole.Administrator && command.Role == UserRole.Owner)
             return Result<InviteUserResponse>.Forbidden("Un Administrador no puede invitar a un usuario como Owner.");
+
+        if (_limitService is not null)
+        {
+            var limitCheck = await _limitService.EnsureCanInviteUserAsync(callerTenantId, ct);
+            if (!limitCheck.IsSuccess)
+                return Result<InviteUserResponse>.Failure(limitCheck.Error!);
+        }
 
         var normalizedEmail = command.Email.Trim().ToLowerInvariant();
 

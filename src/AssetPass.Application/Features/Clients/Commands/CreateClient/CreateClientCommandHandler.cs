@@ -9,13 +9,16 @@ public sealed class CreateClientCommandHandler
 {
     private readonly IApplicationDbContext _db;
     private readonly IValidator<CreateClientCommand> _validator;
+    private readonly ISubscriptionLimitService? _limitService;
 
     public CreateClientCommandHandler(
         IApplicationDbContext db,
-        IValidator<CreateClientCommand> validator)
+        IValidator<CreateClientCommand> validator,
+        ISubscriptionLimitService? limitService = null)
     {
         _db = db;
         _validator = validator;
+        _limitService = limitService;
     }
 
     public async Task<Result<Guid>> HandleAsync(
@@ -26,6 +29,13 @@ public sealed class CreateClientCommandHandler
         var valResult = await _validator.ValidateAsync(command, ct);
         if (!valResult.IsValid)
             return Result<Guid>.Failure(valResult.Errors.Select(e => e.ErrorMessage).ToArray());
+
+        if (_limitService is not null)
+        {
+            var limitCheck = await _limitService.EnsureCanCreateClientAsync(tenantId, ct);
+            if (!limitCheck.IsSuccess)
+                return Result<Guid>.Failure(limitCheck.Error!);
+        }
 
         var client = new Client
         {

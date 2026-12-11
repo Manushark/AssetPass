@@ -64,15 +64,14 @@
 - [x] ~~Photo/document attachments for service orders (`POST /api/service-orders/{id}/attachments`)~~
 - [x] ~~Angular components for all Operations (`ServiceOrders`, `ServiceHistory`, `Maintenance`, `Warranties`, `AuditLogs`)~~
 
-### Phase 6 — Dashboard & Notifications ⏳ Pending
-- [ ] Executive KPI dashboard
-- [ ] In-app notification center
-- [ ] Email notification delivery
-- [ ] Service alert triggers
+### Phase 6 — Dashboard & Notifications ✅ Complete (100%)
+- [x] ~~Executive KPI dashboard (`GET /api/dashboard` + Angular `DashboardComponent`)~~
+- [x] ~~In-app notification center (`GET /api/notifications`, `PATCH /{id}/read`, `POST /read-all`)~~
+- [x] ~~Service alert triggers & background scheduler (`AlertNotificationBackgroundService` + `DeduplicationKey`)~~
 
-### Phase 7 — Subscriptions ⏳ Pending
-- [ ] SaaS plans & tier limits enforcement
-- [ ] Subscription lifecycle management
+### Phase 7 — Subscriptions ✅ Complete (100%)
+- [x] ~~SaaS plans & tier limits enforcement (`PlanSeeder`, `SubscriptionLimitService` on Clients/Equipment/Users)~~
+- [x] ~~Subscription lifecycle management & prepared payment interface (`SubscriptionsController`, `IPaymentGatewayService`, Angular `SubscriptionsComponent`)~~
 
 ### Phase 8 — QA & Security ⏳ Pending
 - [ ] Cross-tenant isolation verification

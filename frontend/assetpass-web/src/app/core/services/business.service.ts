@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { ApiResponse } from '../models/auth.models';
 import {
   AuditLogDto,
+  CheckoutSessionResult,
   ClientDto,
   CompanyProfile,
   CreateClientRequest,
@@ -14,12 +15,16 @@ import {
   CreateServiceOrderRequest,
   CreateServiceRecordRequest,
   CreateWarrantyRequest,
+  CurrentSubscriptionDto,
+  DashboardMetricsDto,
   EquipmentCategoryDto,
   EquipmentDto,
   EquipmentStatusValue,
   EstablishmentDto,
   MaintenanceScheduleDto,
+  NotificationDto,
   PaginatedResult,
+  PlanDto,
   PublicEquipmentPassport,
   ServiceOrderDto,
   ServiceRecordDto,
@@ -230,5 +235,40 @@ export class BusinessService {
   getAuditLogs(page = 1, pageSize = 30): Observable<ApiResponse<PaginatedResult<AuditLogDto>>> {
     const params = new HttpParams().set('page', page).set('pageSize', pageSize);
     return this.http.get<ApiResponse<PaginatedResult<AuditLogDto>>>(`${this.apiUrl}/audit-logs`, { params });
+  }
+
+  // Dashboard & Notifications (Phase 6)
+  getDashboardMetrics(): Observable<ApiResponse<DashboardMetricsDto>> {
+    return this.http.get<ApiResponse<DashboardMetricsDto>>(`${this.apiUrl}/dashboard`);
+  }
+
+  getNotifications(unreadOnly = false): Observable<ApiResponse<PaginatedResult<NotificationDto>>> {
+    const params = new HttpParams().set('unreadOnly', unreadOnly);
+    return this.http.get<ApiResponse<PaginatedResult<NotificationDto>>>(`${this.apiUrl}/notifications`, { params });
+  }
+
+  markNotificationRead(id: string): Observable<ApiResponse<string>> {
+    return this.http.patch<ApiResponse<string>>(`${this.apiUrl}/notifications/${id}/read`, {});
+  }
+
+  markAllNotificationsRead(): Observable<ApiResponse<number>> {
+    return this.http.post<ApiResponse<number>>(`${this.apiUrl}/notifications/read-all`, {});
+  }
+
+  // Subscriptions (Phase 7)
+  getSubscriptionPlans(): Observable<ApiResponse<PlanDto[]>> {
+    return this.http.get<ApiResponse<PlanDto[]>>(`${this.apiUrl}/subscriptions/plans`);
+  }
+
+  getCurrentSubscription(): Observable<ApiResponse<CurrentSubscriptionDto>> {
+    return this.http.get<ApiResponse<CurrentSubscriptionDto>>(`${this.apiUrl}/subscriptions/current`);
+  }
+
+  changeSubscriptionPlan(planId: string): Observable<ApiResponse<CheckoutSessionResult>> {
+    return this.http.post<ApiResponse<CheckoutSessionResult>>(`${this.apiUrl}/subscriptions/change-plan`, { planId });
+  }
+
+  cancelSubscription(): Observable<ApiResponse<string>> {
+    return this.http.post<ApiResponse<string>>(`${this.apiUrl}/subscriptions/cancel`, {});
   }
 }
