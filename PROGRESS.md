@@ -73,15 +73,17 @@
 - [x] ~~SaaS plans & tier limits enforcement (`PlanSeeder`, `SubscriptionLimitService` on Clients/Equipment/Users)~~
 - [x] ~~Subscription lifecycle management & prepared payment interface (`SubscriptionsController`, `IPaymentGatewayService`, Angular `SubscriptionsComponent`)~~
 
-### Phase 8 — QA & Security ⏳ Pending
-- [ ] Cross-tenant isolation verification
-- [ ] OWASP security hardening & penetration testing
-- [ ] Playwright E2E test suite
+### Phase 8 — QA & Security ✅ Complete (100%)
+- [x] ~~Cross-tenant isolation & IDOR prevention verification (`Phase8SecurityTests`)~~
+- [x] ~~Privilege escalation, public portal data leak, file upload & path traversal security tests~~
+- [x] ~~Error handling (`GlobalExceptionHandler`), CORS & Rate Limiting (`IpRateLimit`) audit~~
+- [x] ~~Playwright E2E test suite (`playwright.config.ts` & `e2e/auth-and-portal.spec.ts`)~~
 
-### Phase 9 — Commercial Readiness ⏳ Pending
-- [ ] Production readiness review
-- [ ] Seed data generator
-- [ ] User onboarding walkthrough
+### Phase 9 — Commercial Readiness ✅ Complete (100%)
+- [x] ~~Landing page (`LandingComponent` at `/` with plans & demo passport CTA)~~
+- [x] ~~Onboarding flow (`OnboardingComponent` 3-step guided setup at `/onboarding`)~~
+- [x] ~~Dev-only demo data seeder (`DemoDataSeeder` guarded by `IsDevelopment()`)~~
+- [x] ~~Deployment guide, external dependencies checklist & final security review (`DEPLOYMENT.md`)~~
 
 ---
 
