@@ -51,6 +51,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `WarrantiesController` (`/api/warranties`): Warranty management with 30-day expiration alerts.
   - `AuditLogsController` (`/api/audit-logs`): Modification traceability log.
   - Angular standalone components for Service Orders, Service History, Maintenance Schedules, Warranties, and Audit Logs.
+- **Dashboard, Notifications & Subscriptions (Phases 6 & 7)**:
+  - `DashboardController` (`GET /api/dashboard`): Tenant-scoped KPIs for equipment, maintenance, service orders, warranties, unread notifications, and recent activity feed.
+  - `NotificationsController` (`/api/notifications`) & `AlertNotificationBackgroundService`: Periodic alert generation with `DeduplicationKey` duplicate prevention.
+  - `SubscriptionsController` (`/api/subscriptions`), `PlanSeeder`, `IPaymentGatewayService`, and `SubscriptionLimitService` enforcing plan limits across Clients, Equipment, and User invitations.
+  - Updated Angular `DashboardComponent` with live metrics, plus `NotificationsComponent` (`/notifications`) and `SubscriptionsComponent` (`/subscriptions`).
 - **Frontend (Angular 21)**:
   - Added `BusinessService` and standalone Signal-based components for Company Settings, Clients, Establishments, Equipment Categories, and Equipment inventory with lazy-loaded routes.
 - **Testing**:

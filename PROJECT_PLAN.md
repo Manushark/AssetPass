@@ -127,27 +127,27 @@ frontend/
 - [x] Photo/document attachments
 - [x] Angular components for all operations
 
-### PHASE 6 — Dashboard & Notifications
-- [ ] Dashboard metrics API (tenant-scoped)
-- [ ] Equipment statistics
-- [ ] Maintenance status overview
-- [ ] Service order statistics
-- [ ] Warranty alerts
-- [ ] Recent activity feed
-- [ ] Notification system architecture
-- [ ] Background job scheduler
-- [ ] Duplicate notification prevention
-- [ ] Angular dashboard with real data
+### PHASE 6 — Dashboard & Notifications ✅
+- [x] Dashboard metrics API (tenant-scoped)
+- [x] Equipment statistics
+- [x] Maintenance status overview
+- [x] Service order statistics
+- [x] Warranty alerts
+- [x] Recent activity feed
+- [x] Notification system architecture
+- [x] Background job scheduler
+- [x] Duplicate notification prevention
+- [x] Angular dashboard with real data
 
-### PHASE 7 — Subscriptions
-- [ ] Plan entity and configuration
-- [ ] Subscription management
-- [ ] Feature limits per plan
-- [ ] Plan enforcement (backend validation)
-- [ ] Trial period support
-- [ ] Subscription status tracking
-- [ ] Prepared payment integration interface
-- [ ] Angular subscription management
+### PHASE 7 — Subscriptions ✅
+- [x] Plan entity and configuration
+- [x] Subscription management
+- [x] Feature limits per plan
+- [x] Plan enforcement (backend validation)
+- [x] Trial period support
+- [x] Subscription status tracking
+- [x] Prepared payment integration interface
+- [x] Angular subscription management
 
 ### PHASE 8 — QA & Security
 - [ ] Comprehensive unit tests
