@@ -91,86 +91,86 @@ frontend/
 - [x] Tenant isolation middleware & cross-tenant access tests
 - [x] Angular auth module (login, register, guards, interceptors)
 
-### PHASE 3 — Business Management
-- [ ] Companies module (profile, settings)
-- [ ] Clients CRUD + search/filter/pagination
-- [ ] Establishments CRUD
-- [ ] Equipment CRUD with categories
-- [ ] Equipment categories (configurable)
-- [ ] Equipment states management
-- [ ] Photo upload for equipment
-- [ ] Angular components for all entities
-- [ ] Integration tests
+### PHASE 3 — Business Management ✅
+- [x] Companies module (profile, settings)
+- [x] Clients CRUD + search/filter/pagination
+- [x] Establishments CRUD
+- [x] Equipment CRUD with categories
+- [x] Equipment categories (configurable)
+- [x] Equipment states management
+- [x] Photo upload for equipment
+- [x] Angular components for all entities
+- [x] Integration tests
 
-### PHASE 4 — Digital Passport
-- [ ] Public identifier generation (secure, non-sequential)
-- [ ] QR code generation
-- [ ] QR download as PNG
-- [ ] Printable PDF generation with label
-- [ ] QR revocation and regeneration
-- [ ] Public equipment portal (mobile-first)
-- [ ] Public data visibility configuration
-- [ ] Data exposure protection
-- [ ] Rate limiting on public endpoints
-- [ ] Angular public portal page
+### PHASE 4 — Digital Passport ✅
+- [x] Public identifier generation (secure, non-sequential)
+- [x] QR code generation
+- [x] QR download as PNG
+- [x] Printable PDF generation with label
+- [x] QR revocation and regeneration
+- [x] Public equipment portal (mobile-first)
+- [x] Public data visibility configuration
+- [x] Data exposure protection
+- [x] Rate limiting on public endpoints
+- [x] Angular public portal page
 
-### PHASE 5 — Operations
-- [ ] Service orders CRUD
-- [ ] Service order states workflow
-- [ ] Service history (chronological log)
-- [ ] Audit trail for modifications
-- [ ] Preventive maintenance scheduling
-- [ ] Maintenance frequency configuration
-- [ ] Upcoming/overdue maintenance detection
-- [ ] Warranty management
-- [ ] Warranty expiration alerts
-- [ ] Photo/document attachments
-- [ ] Angular components for all operations
+### PHASE 5 — Operations ✅
+- [x] Service orders CRUD
+- [x] Service order states workflow
+- [x] Service history (chronological log)
+- [x] Audit trail for modifications
+- [x] Preventive maintenance scheduling
+- [x] Maintenance frequency configuration
+- [x] Upcoming/overdue maintenance detection
+- [x] Warranty management
+- [x] Warranty expiration alerts
+- [x] Photo/document attachments
+- [x] Angular components for all operations
 
-### PHASE 6 — Dashboard & Notifications
-- [ ] Dashboard metrics API (tenant-scoped)
-- [ ] Equipment statistics
-- [ ] Maintenance status overview
-- [ ] Service order statistics
-- [ ] Warranty alerts
-- [ ] Recent activity feed
-- [ ] Notification system architecture
-- [ ] Background job scheduler
-- [ ] Duplicate notification prevention
-- [ ] Angular dashboard with real data
+### PHASE 6 — Dashboard & Notifications ✅
+- [x] Dashboard metrics API (tenant-scoped)
+- [x] Equipment statistics
+- [x] Maintenance status overview
+- [x] Service order statistics
+- [x] Warranty alerts
+- [x] Recent activity feed
+- [x] Notification system architecture
+- [x] Background job scheduler
+- [x] Duplicate notification prevention
+- [x] Angular dashboard with real data
 
-### PHASE 7 — Subscriptions
-- [ ] Plan entity and configuration
-- [ ] Subscription management
-- [ ] Feature limits per plan
-- [ ] Plan enforcement (backend validation)
-- [ ] Trial period support
-- [ ] Subscription status tracking
-- [ ] Prepared payment integration interface
-- [ ] Angular subscription management
+### PHASE 7 — Subscriptions ✅
+- [x] Plan entity and configuration
+- [x] Subscription management
+- [x] Feature limits per plan
+- [x] Plan enforcement (backend validation)
+- [x] Trial period support
+- [x] Subscription status tracking
+- [x] Prepared payment integration interface
+- [x] Angular subscription management
 
-### PHASE 8 — QA & Security
-- [ ] Comprehensive unit tests
-- [ ] Integration test suite
-- [ ] E2E tests with Playwright
-- [ ] Cross-tenant security tests
-- [ ] IDOR prevention verification
-- [ ] Privilege escalation tests
-- [ ] Public portal security audit
-- [ ] File upload security
-- [ ] Rate limiting verification
-- [ ] CORS configuration review
-- [ ] Error handling audit
+### PHASE 8 — QA & Security ✅
+- [x] Comprehensive unit tests
+- [x] Integration test suite
+- [x] E2E tests with Playwright
+- [x] Cross-tenant security tests
+- [x] IDOR prevention verification
+- [x] Privilege escalation tests
+- [x] Public portal security audit
+- [x] File upload security
+- [x] Rate limiting verification
+- [x] CORS configuration review
+- [x] Error handling audit
 
-### PHASE 9 — Commercial Readiness
-- [ ] Landing page
-- [ ] Onboarding flow
-- [ ] Demo data seeder (dev only)
-- [ ] Complete documentation
-- [ ] Deployment guide
-- [ ] Performance review
-- [ ] External dependencies checklist
-- [ ] Final security review
+### PHASE 9 — Commercial Readiness ✅
+- [x] Landing page
+- [x] Onboarding flow
+- [x] Demo data seeder (dev only)
+- [x] Complete documentation
+- [x] Deployment guide
+- [x] Performance review
+- [x] External dependencies checklist
+- [x] Final security review
 
 ## Risk Register
 

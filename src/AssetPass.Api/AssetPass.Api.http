@@ -116,3 +116,241 @@ Content-Type: application/json
   "lastName": "Pérez"
 }
 
+### 12. Get Company Profile
+GET {{AssetPass.Api_HostAddress}}/api/company
+Authorization: Bearer {{authToken}}
+
+### 13. Update Company Profile (Owner / Admin)
+PUT {{AssetPass.Api_HostAddress}}/api/company
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "commercialName": "Mi Empresa Modificada S.R.L.",
+  "legalName": "Mi Empresa Legal S.R.L.",
+  "rnc": "131-00000-1",
+  "phone": "809-555-0199",
+  "email": "contacto@miempresa.com",
+  "address": "Av. Winston Churchill #100, Santo Domingo",
+  "currency": "DOP",
+  "timeZone": "America/Santo_Domingo",
+  "locale": "es-DO"
+}
+
+### 14. Update Public Portal Settings (Owner / Admin)
+PATCH {{AssetPass.Api_HostAddress}}/api/company/public-portal
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "showWarrantyInPublicPortal": true,
+  "showMaintenanceHistoryInPublicPortal": true,
+  "showNextMaintenanceInPublicPortal": true,
+  "showLastMaintenanceInPublicPortal": true,
+  "showEquipmentPhotoInPublicPortal": true,
+  "showCompanyInfoInPublicPortal": true
+}
+
+### 15. Get Clients (Paginated + Search)
+GET {{AssetPass.Api_HostAddress}}/api/clients?page=1&pageSize=10&search=
+Authorization: Bearer {{authToken}}
+
+### 16. Create Client (Owner / Admin / Technician)
+POST {{AssetPass.Api_HostAddress}}/api/clients
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Hospital General Metropolitano",
+  "clientType": 2,
+  "phone": "809-555-4000",
+  "email": "mantenimiento@hospital.com",
+  "address": "Av. Máximo Gómez #50, Santo Domingo",
+  "notes": "Cliente corporativo sector salud."
+}
+
+### 17. Get Client by ID
+GET {{AssetPass.Api_HostAddress}}/api/clients/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+### 18. Update Client (Owner / Admin / Technician)
+PUT {{AssetPass.Api_HostAddress}}/api/clients/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Hospital General Metropolitano (Sede Central)",
+  "clientType": 2,
+  "phone": "809-555-4001",
+  "email": "mantenimiento@hospital.com",
+  "address": "Av. Máximo Gómez #50, Santo Domingo",
+  "notes": "Actualización de contacto principal.",
+  "isActive": true
+}
+
+### 19. Delete Client (Soft Delete, Owner / Admin)
+DELETE {{AssetPass.Api_HostAddress}}/api/clients/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+### 20. List Establishments (Paginated & Filtered)
+GET {{AssetPass.Api_HostAddress}}/api/establishments?page=1&pageSize=10
+Authorization: Bearer {{authToken}}
+
+### 21. List Establishments by Client
+GET {{AssetPass.Api_HostAddress}}/api/establishments?clientId=00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+### 22. Get Establishment by ID
+GET {{AssetPass.Api_HostAddress}}/api/establishments/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+### 23. Create Establishment
+POST {{AssetPass.Api_HostAddress}}/api/establishments
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "clientId": "00000000-0000-0000-0000-000000000000",
+  "name": "Sede Principal Santiago",
+  "address": "Av. Juan Pablo Duarte Km 2.5, Santiago",
+  "phone": "+1-809-580-0000",
+  "contactPerson": "Ing. Miguel Martínez",
+  "notes": "Horario operativo: L-V 8:00 AM - 6:00 PM"
+}
+
+### 24. Update Establishment
+PUT {{AssetPass.Api_HostAddress}}/api/establishments/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "clientId": "00000000-0000-0000-0000-000000000000",
+  "name": "Sede Principal Santiago (Remodelada)",
+  "address": "Av. Juan Pablo Duarte Km 2.5, Santiago",
+  "phone": "+1-809-580-1111",
+  "contactPerson": "Ing. Miguel Martínez",
+  "notes": "Acceso por puerta este",
+  "isActive": true
+}
+
+### 25. Delete Establishment (Soft Delete)
+DELETE {{AssetPass.Api_HostAddress}}/api/establishments/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+### 26. List Equipment Categories (Paginated & Filtered)
+GET {{AssetPass.Api_HostAddress}}/api/equipment-categories?page=1&pageSize=20
+Authorization: Bearer {{authToken}}
+
+### 27. Get Equipment Category by ID
+GET {{AssetPass.Api_HostAddress}}/api/equipment-categories/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+### 28. Create Equipment Category (Owner / Admin)
+POST {{AssetPass.Api_HostAddress}}/api/equipment-categories
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Climatización y HVAC",
+  "description": "Aires acondicionados, chillers, manejadoras y extractores",
+  "icon": "ac_unit",
+  "displayOrder": 1,
+  "isDefault": true
+}
+
+### 29. Update Equipment Category (Owner / Admin)
+PUT {{AssetPass.Api_HostAddress}}/api/equipment-categories/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Climatización Industrial",
+  "description": "Sistemas HVAC comerciales e industriales",
+  "icon": "ac_unit",
+  "displayOrder": 1,
+  "isDefault": true,
+  "isActive": true
+}
+
+### 30. Delete Equipment Category (Soft Delete, Owner / Admin)
+DELETE {{AssetPass.Api_HostAddress}}/api/equipment-categories/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+### 31. List Equipment (Paginated & Filtered)
+GET {{AssetPass.Api_HostAddress}}/api/equipment?page=1&pageSize=10
+Authorization: Bearer {{authToken}}
+
+### 32. Get Equipment by ID
+GET {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+### 33. Create Equipment
+POST {{AssetPass.Api_HostAddress}}/api/equipment
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "clientId": "00000000-0000-0000-0000-000000000000",
+  "establishmentId": null,
+  "categoryId": "00000000-0000-0000-0000-000000000000",
+  "name": "Chiller Carrier 30XA",
+  "brand": "Carrier",
+  "model": "30XA-120",
+  "serialNumber": "SN-CAR-2026-01",
+  "description": "Unidad enfriadora principal",
+  "status": 1
+}
+
+### 34. Update Equipment
+PUT {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "clientId": "00000000-0000-0000-0000-000000000000",
+  "establishmentId": null,
+  "categoryId": "00000000-0000-0000-0000-000000000000",
+  "name": "Chiller Carrier 30XA (Actualizado)",
+  "brand": "Carrier",
+  "model": "30XA-120",
+  "serialNumber": "SN-CAR-2026-01",
+  "status": 1
+}
+
+### 35. Change Equipment Status (1=Active, 2=InMaintenance, 3=OutOfService, 4=Retired)
+PATCH {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000/status
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "status": 2
+}
+
+### 36. Retire Equipment (Soft Delete)
+DELETE {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{authToken}}
+
+### 37. Download Equipment QR PNG
+GET {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000/qr
+Authorization: Bearer {{authToken}}
+
+### 38. Download Printable Equipment Passport PDF Label
+GET {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000/passport-pdf
+Authorization: Bearer {{authToken}}
+
+### 39. Revoke Equipment Public Passport Link (Owner / Admin)
+POST {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000/passport/revoke
+Authorization: Bearer {{authToken}}
+
+### 40. Regenerate Equipment Public Passport Link (Owner / Admin)
+POST {{AssetPass.Api_HostAddress}}/api/equipment/00000000-0000-0000-0000-000000000000/passport/regenerate
+Authorization: Bearer {{authToken}}
+
+### 41. Public Equipment Portal Lookup (Anonymous, Rate-Limited)
+GET {{AssetPass.Api_HostAddress}}/api/public/equipment/replace-with-public-id
+
+
+
+
+
+
