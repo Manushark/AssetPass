@@ -274,6 +274,10 @@ try
     {
         await RoleSeeder.SeedRolesAsync(app.Services);
         await PlanSeeder.SeedPlansAsync(dbContext);
+        if (app.Environment.IsDevelopment())
+        {
+            await DemoDataSeeder.SeedDemoDataAsync(dbContext);
+        }
     }
 }
 catch
