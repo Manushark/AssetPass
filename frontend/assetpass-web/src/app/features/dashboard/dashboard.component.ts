@@ -100,6 +100,10 @@ import { DashboardMetricsDto } from '../../core/models/business.models';
             <h3>Suscripción</h3>
             <p>Plan actual, límites de uso y actualización</p>
           </a>
+          <a routerLink="/onboarding" class="nav-card">
+            <h3>Inicio Rápido</h3>
+            <p>Guía de configuración inicial en 3 pasos</p>
+          </a>
         </div>
 
         @if (metrics()?.recentActivity?.length) {
