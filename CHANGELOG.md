@@ -51,6 +51,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `WarrantiesController` (`/api/warranties`): Warranty management with 30-day expiration alerts.
   - `AuditLogsController` (`/api/audit-logs`): Modification traceability log.
   - Angular standalone components for Service Orders, Service History, Maintenance Schedules, Warranties, and Audit Logs.
+- **Commercial Readiness (Phase 9)**:
+  - Added `DemoDataSeeder` (Development-only) for realistic demo tenant, client, establishment, equipment (`DemoChiller30XA120Pass`), maintenance schedule, and warranty.
+  - Added Angular `LandingComponent` (`/`) and `OnboardingComponent` (`/onboarding`).
+  - Added `DEPLOYMENT.md` with Docker deployment, environment configuration, external dependencies checklist, and final security review.
+- **QA & Security (Phase 8)**:
+  - Added `Phase8SecurityTests` verifying cross-tenant IDOR prevention, privilege escalation guards, and public portal data exposure protection.
+  - Added `FileUploadSecurityTests` (content-type whitelist & path traversal protection) and `ApiSecurityAuditTests` (`GlobalExceptionHandler` stack-trace sanitization & status codes).
+  - Added Playwright E2E configuration and core specs (`e2e/auth-and-portal.spec.ts`).
 - **Dashboard, Notifications & Subscriptions (Phases 6 & 7)**:
   - `DashboardController` (`GET /api/dashboard`): Tenant-scoped KPIs for equipment, maintenance, service orders, warranties, unread notifications, and recent activity feed.
   - `NotificationsController` (`/api/notifications`) & `AlertNotificationBackgroundService`: Periodic alert generation with `DeduplicationKey` duplicate prevention.
