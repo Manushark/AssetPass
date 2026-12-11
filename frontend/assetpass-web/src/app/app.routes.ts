@@ -95,6 +95,22 @@ export const routes: Routes = [
       import('./features/audit-logs/audit-logs.component').then((m) => m.AuditLogsComponent),
   },
   {
+    path: 'notifications',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/notifications/notifications.component').then(
+        (m) => m.NotificationsComponent
+      ),
+  },
+  {
+    path: 'subscriptions',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/subscriptions/subscriptions.component').then(
+        (m) => m.SubscriptionsComponent
+      ),
+  },
+  {
     path: 'p/:publicId',
     loadComponent: () =>
       import('./features/public-passport/public-passport.component').then(
