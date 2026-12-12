@@ -62,7 +62,10 @@ using AssetPass.Application.Interfaces;
 using AssetPass.Infrastructure;
 using AssetPass.Infrastructure.Persistence;
 using AspNetCoreRateLimit;
+using AssetPass.Infrastructure.Identity;
 using FluentValidation;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -272,11 +275,13 @@ try
     var dbContext = scope.ServiceProvider.GetService<ApplicationDbContext>();
     if (dbContext != null && dbContext.Database.CanConnect())
     {
+        await dbContext.Database.MigrateAsync();
         await RoleSeeder.SeedRolesAsync(app.Services);
         await PlanSeeder.SeedPlansAsync(dbContext);
         if (app.Environment.IsDevelopment())
         {
-            await DemoDataSeeder.SeedDemoDataAsync(dbContext);
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppIdentityUser>>();
+            await DemoDataSeeder.SeedDemoDataAsync(dbContext, userManager);
         }
     }
 }
