@@ -60,8 +60,9 @@ public sealed class LoginCommandHandler
         if (identityUser is null)
             return Result<LoginResponse>.Failure("Credenciales incorrectas.");
 
-        // 3. Load domain user to get display info
+        // 3. Load domain user to get display info (ignore tenant filter since user is not yet authenticated)
         var domainUser = await _db.ApplicationUsers
+            .IgnoreQueryFilters()
             .AsNoTracking()
             .FirstOrDefaultAsync(u => u.IdentityUserId == identityUser.IdentityUserId, ct);
 
