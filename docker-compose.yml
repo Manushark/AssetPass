@@ -43,6 +43,19 @@ services:
     networks:
       - assetpass-network
 
+  web:
+    build:
+      context: ./frontend/assetpass-web
+      dockerfile: Dockerfile
+    container_name: assetpass-web
+    restart: unless-stopped
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+    networks:
+      - assetpass-network
+
 volumes:
   postgres_data:
   api_uploads:
