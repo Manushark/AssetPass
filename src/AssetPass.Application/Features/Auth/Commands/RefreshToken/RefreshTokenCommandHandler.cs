@@ -52,8 +52,9 @@ public sealed class RefreshTokenCommandHandler
         var identityUser = await _identityService.FindByEmailAsync(identityUserId, ct);
         // FindByEmail may not work here since we have identity user id — load by id
         // We rely on the identity service returning data by looking up by identity ID
-        // For now, the store already validated ownership — load domain user directly
+        // For now, the store already validated ownership — load domain user directly (ignore tenant filter)
         var domainUser = await _db.ApplicationUsers
+            .IgnoreQueryFilters()
             .AsNoTracking()
             .FirstOrDefaultAsync(u => u.IdentityUserId == identityUserId, ct);
 
